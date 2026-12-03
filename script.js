@@ -18,112 +18,185 @@
     { id: 'colophon', label: 'Colophon', roman: 'IX' }
   ];
 
+  function skillPill(name, slug) {
+    var icon = slug
+      ? '<img src="https://cdn.simpleicons.org/' + slug + '" alt="" loading="lazy" class="h-3.5 w-3.5 shrink-0" onerror="this.style.display=\'none\'" />'
+      : '';
+    return '<span class="skill-pill">' + icon + '<span>' + name + '</span></span>';
+  }
+
+  function skillRow(label, items) {
+    return '<div class="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:items-start sm:gap-4 sm:p-5">' +
+      '<span class="font-mono text-xs uppercase tracking-wider text-rose-600 dark:text-magenta-400">' + label + '</span>' +
+      '<div class="flex flex-wrap gap-1.5 sm:col-span-2">' +
+      items.map(function (it) { return skillPill(it[0], it[1]); }).join('') +
+      '</div></div>';
+  }
+
+  var STACK_LEDGER_HTML =
+    skillRow('Languages', [['Python', 'python'], ['Go', 'go']]) +
+    skillRow('ML / AI / NLP', [['PyTorch', 'pytorch'], ['Scikit-learn', 'scikitlearn'], ['XGBoost', ''], ['ASR / WER', ''], ['Speech Curation', ''], ['SBERT / BERT', ''], ['SpaCy / NLTK', 'spacy'], ['Pandas', 'pandas'], ['NumPy', 'numpy']]) +
+    skillRow('LLM / RAG', [['LLM Integration', ''], ['Prompt & Template Design', ''], ['RAG', '']]) +
+    skillRow('Databases', [['MongoDB', 'mongodb'], ['Redis', 'redis'], ['Milvus', 'milvus'], ['FAISS', '']]) +
+    skillRow('Backend', [['FastAPI', 'fastapi'], ['Docker', 'docker'], ['REST', ''], ['WebSockets', ''], ['LiveKit', ''], ['WebRTC', 'webrtc'], ['SIP', '']]) +
+    skillRow('Authentication', [['OAuth 2.0', ''], ['OIDC', 'openid'], ['Microsoft Entra ID', ''], ['JWT', 'jsonwebtokens'], ['SSO', '']]) +
+    skillRow('Healthcare', [['FHIR', ''], ['athenahealth EMR', ''], ['Oracle Cerner EMR', ''], ['Clinical Triage', '']]) +
+    skillRow('Cloud', [['AWS S3', 'amazons3'], ['AWS SQS', 'amazonsqs'], ['AWS Lambda', 'awslambda'], ['GCP Vertex AI', 'googlecloud']]) +
+    skillRow('Tools', [['Git', 'git'], ['GitHub', 'github'], ['pytest', 'pytest'], ['Grafana', 'grafana'], ['OneUptime', ''], ['Linear', 'linear']]);
+
   var CONTENT = {
     cover:
-      '<header class="flex min-h-[40vh] flex-col justify-center md:min-h-[50vh]">' +
-      '<h1 class="mt-6 font-display text-4xl font-medium italic leading-[0.95] tracking-tight text-inklight dark:text-vellum sm:mt-8 sm:text-5xl md:text-7xl lg:text-8xl">Devyani<br/><span class="font-display font-medium italic bg-gradient-to-r from-cyan-600 via-stone-700 to-rose-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-vellum dark:to-magenta-400">Arya</span></h1>' +
-      '<p class="mt-6 max-w-xl text-base font-light leading-relaxed text-stone-600 dark:text-vellum/75 sm:mt-8 sm:text-lg md:text-xl">Software Engineer - Product </p>' +
-      '<div class="mt-8 flex flex-wrap gap-3 sm:mt-12">' +
-      '<button type="button" data-go="7" class="cover-cta-primary rounded-full border border-stone-800/15 bg-stone-900 px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-cream shadow-editorial transition hover:bg-stone-800 sm:px-8 sm:py-3.5 dark:border-cyan-500/40 dark:bg-cyan-500/10 dark:text-cyan-100 dark:hover:bg-cyan-500/25">Let\u2019s connect</button>' +
-      '<a href="devyani_arya_res_el.pdf" download class="cover-cta-secondary rounded-full border border-stone-300/80 px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-stone-700 transition hover:border-cyan-600/40 hover:bg-white/80 sm:px-8 sm:py-3.5 dark:border-white/15 dark:text-vellum/80 dark:hover:border-cyan-400/45 dark:hover:bg-white/5">R\u00e9sum\u00e9 PDF</a>' +
+      '<header class="flex min-h-[42vh] flex-col justify-center md:min-h-[50vh]">' +
+      '<h1 class="mt-2 font-display text-4xl font-medium italic leading-[0.95] tracking-tight text-inklight dark:text-vellum sm:mt-4 sm:text-5xl md:text-7xl lg:text-8xl">Devyani<br/><span class="font-display font-medium italic bg-gradient-to-r from-cyan-600 via-stone-700 to-rose-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-vellum dark:to-magenta-400">Arya</span></h1>' +
+      '<p class="mt-5 max-w-2xl text-base font-medium leading-relaxed text-stone-700 dark:text-[#F7F1E8] sm:mt-7 sm:text-lg md:text-xl">Software Engineer, Product \u00b7 Healthcare AI &amp; Distributed Systems</p>' +
+      '<p class="mt-3 max-w-xl text-sm font-light leading-relaxed text-stone-600 dark:text-[#C8BDB4] sm:text-base">Building production clinical infrastructure\u2014multi-tenant FHIR pipelines, real-time WebRTC/SIP voice agents, enterprise SSO, and LLM automation.</p>' +
+      '<div class="mt-7 flex flex-wrap gap-2.5 sm:mt-10">' +
+      '<button type="button" data-go="7" class="cover-cta-primary min-h-[44px] rounded-full border border-stone-800/15 bg-stone-900 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-cream shadow-editorial transition hover:bg-stone-800 sm:px-7 dark:border-cyan-400/50 dark:bg-cyan-500/15 dark:text-cyan-300 dark:hover:bg-cyan-500/25">Let\u2019s connect</button>' +
+      '<a href="devyani-arya-resume.pdf" download="devyani-arya-resume.pdf" class="cover-cta-secondary flex min-h-[44px] items-center rounded-full border border-stone-300/80 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-stone-700 transition hover:border-cyan-600/40 hover:bg-white/80 sm:px-7 dark:border-white/20 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:bg-white/5">R\u00e9sum\u00e9 PDF</a>' +
+      '<a href="https://github.com/devyani08" target="_blank" rel="noopener noreferrer" class="cover-cta-secondary flex min-h-[44px] items-center rounded-full border border-stone-300/80 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-stone-700 transition hover:border-cyan-600/40 hover:bg-white/80 dark:border-white/20 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:bg-white/5">GitHub</a>' +
+      '<a href="https://linkedin.com/in/devyani-arya-4a8500210/" target="_blank" rel="noopener noreferrer" class="cover-cta-secondary flex min-h-[44px] items-center rounded-full border border-stone-300/80 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-stone-700 transition hover:border-cyan-600/40 hover:bg-white/80 dark:border-white/20 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:bg-white/5">LinkedIn</a>' +
       '</div>' +
-      // '<p class="mt-10 max-w-md font-mono text-[0.55rem] leading-relaxed text-stone-400 dark:text-vellum/35 sm:mt-16">Pages loop seamlessly. Sound can be muted \u2014 top right.</p>' +
       '</header>',
 
     about:
       '<section class="flex min-h-0 flex-col">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400/75">About</p>' +
-      '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">About me</h2>' +
-      '<div class="mt-6 space-y-5 text-[0.95rem] leading-[1.85] text-stone-700 dark:text-vellum/80 sm:mt-10 sm:space-y-6 sm:text-base sm:leading-[1.95] md:max-w-3xl md:text-lg">' +
-      '<p>I\u2019m someone who enjoys <strong class="text-inklight dark:text-vellum">building things</strong> \u2014 whether it\u2019s a backend system, a data pipeline, or something requiring machine learning. I like creating things that genuinely function and make sense. I enjoy figuring out how several components work together to create something straightforward, effective, and dependable.</p>' +
-      '<p>The majority of my work is situated in the nexus between <strong class="text-inklight dark:text-vellum">data and software</strong>. Instead of merely choosing the first workable option, I spend a lot of time trying, refining systems, and coming up with new approaches to address problems.</p>' +
-      '<p>Writing clear, well-considered code and creating systems that are both functional and <strong class="text-inklight dark:text-vellum">well-designed under the hood</strong> are important to me. I approach whatever I do with the mindset that I\u2019m constantly learning and improving.</p>' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400">II \u00b7 About</p>' +
+      '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Summary</h2>' +
+      '<div class="mt-6 grid grid-cols-1 items-start gap-8 md:mt-8 md:grid-cols-[1fr_14.5rem] lg:grid-cols-[1fr_16rem]">' +
+      '<div class="space-y-5 text-[0.95rem] leading-[1.85] text-stone-700 dark:text-[#EAE0D5] sm:space-y-6 sm:text-base sm:leading-[1.9] md:text-lg">' +
+      '<p>2 years of experience in building healthcare AI systems that span <strong class="text-inklight dark:text-white">clinical data ingestion, EMR integrations, real-time voice workflows, and LLM-powered automation</strong>.</p>' +
+      '<p>Worked on multi-tenant patient data pipelines, FHIR resource processing, enterprise SSO, browser and SIP-based clinical calling, and automated clinical summarization\u2014taking features from design and implementation through testing, integration, and deployment across interconnected services.</p>' +
+      '</div>' +
+      '<figure class="mx-auto w-full max-w-[15rem] md:mx-0">' +
+      '<div class="portrait-frame aspect-[4/5] w-full">' +
+      '<img src="devyani.jpg" alt="Devyani Arya" class="portrait-img h-full w-full" />' +
+      '<div class="portrait-vignette"></div>' +
+      '</div>' +
+      '<figcaption class="mt-2.5 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-stone-500 dark:text-[#C8BDB4]"><span>Devyani Arya</span><span class="text-rose-600 dark:text-magenta-400">Bengaluru</span></figcaption>' +
+      '</figure>' +
       '</div></section>',
 
     experience:
-      '<section class="flex min-h-0 flex-1 flex-col overflow-hidden">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-rose-600 dark:text-magenta-400/75">Experience</p>' +
+      '<section class="flex min-h-0 flex-1 flex-col md:overflow-hidden">' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-rose-600 dark:text-magenta-400">III \u00b7 Experience</p>' +
       '<h2 class="mt-4 shrink-0 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Career</h2>' +
-      // '<p class="mt-3 shrink-0 max-w-xl text-sm text-stone-500 dark:text-vellum/50">Scroll inside this folio \u2014 additional roles stack below.</p>' +
-      '<div class="experience-scroll mt-8 min-h-0 flex-1 space-y-6 overflow-y-auto">' +
-      '<article class="experience-card rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-stone-50/90 to-cream/70 p-6 shadow-sm dark:border-white/10 dark:from-plum/40 dark:to-void/80 md:p-8">' +
-      '<div class="flex flex-wrap items-start justify-between gap-4">' +
-      '<div><h3 class="font-display text-2xl italic text-inklight dark:text-vellum">Data Curation &amp; Fine-tuning Engineer</h3><p class="mt-1 font-mono text-sm text-stone-600 dark:text-vellum/60">OutcomesAI \u00b7 Bengaluru</p></div>' +
-      '<span class="rounded-full border border-cyan-500/25 bg-cyan-500/8 px-3 py-1 font-mono text-[0.6rem] text-cyan-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300/90">2025 \u2014 Present</span></div>' +
-      '<div class="mt-6 h-px w-full overflow-hidden bg-stone-200/80 dark:bg-white/8"><div class="pipeline-shimmer h-full w-full"></div></div>' +
-      '<ul class="mt-7 space-y-3 text-[0.95rem] leading-relaxed text-stone-700 dark:text-vellum/82">' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Built OCR pipelines with <strong>LLaMA &amp; Gemini</strong> for high-accuracy medical recommendation extraction.</span></li>' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Shipped <strong>RAG</strong> retrieval on Milvus + SBERT with RAPTOR-style context assembly.</span></li>' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Integrated with <strong>AthenaHealth &amp; Epic</strong> via <strong>FHIR R2 / HL7</strong> clinical standards.</span></li>' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Fine-tuned <strong>Phi-4</strong> and optimized service latency using <strong>gRPC</strong>.</span></li>' +
+      '<div class="experience-scroll mt-6 min-h-0 flex-1 space-y-6 md:mt-8 md:overflow-y-auto">' +
+      '<article class="experience-card rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-stone-50/90 to-cream/70 p-5 shadow-sm dark:border-white/12 dark:from-plum/50 dark:to-void/90 md:p-8">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3">' +
+      '<div><h3 class="font-display text-2xl italic text-inklight dark:text-vellum">Software Engineer, Product <span class="font-sans text-sm not-italic text-stone-500 dark:text-[#C8BDB4]">(Full-time)</span></h3><p class="mt-1 font-mono text-xs text-stone-600 dark:text-[#C8BDB4] sm:text-sm">Outcomes AI \u00b7 Dec 2025 \u2014 Present</p></div>' +
+      '<span class="rounded-full border border-cyan-500/25 bg-cyan-500/8 px-3 py-1 font-mono text-[0.6rem] text-cyan-700 dark:border-cyan-400/35 dark:bg-cyan-400/12 dark:text-cyan-300">Current</span></div>' +
+      '<div class="mt-5 h-px w-full overflow-hidden bg-stone-200/80 dark:bg-white/10"><div class="pipeline-shimmer h-full w-full"></div></div>' +
+      '<ul class="mt-6 space-y-3 text-[0.92rem] leading-relaxed text-stone-700 dark:text-[#EAE0D5]">' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Engineered a multi-tenant patient ingestion pipeline (FastAPI, S3, SQS, MongoDB) validating CSV/Excel uploads, mapping tenant catalogs to FHIR resources, and tracking stages with retries and Slack alerts.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Shipped Microsoft Entra ID SSO alongside Google in an OIDC service with ID-token verification, nonce/state handling, per-tenant IdP policies, and single-use desktop handoff codes.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Delivered in-browser WebRTC clinical calling (authenticated APIs, LiveKit token minting, per-call speech settings) and a triage QA calling tool supporting SIP dial-out, recording playback, and disposition capture.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Onboarded a virtual-care client onto the voice platform\u2014shipping an Android LiveKit client, bedside avatar agents, integration docs, and Helm deployment.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Replaced a low-code summarization pipeline with a template-driven LLM service on AWS Lambda (parallel completions, retries, JSON/Markdown/HTML outputs verified for parity).</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Integrated streaming speech-to-text with fallback in a Go WebSocket service, resolved concurrent-write panics, migrated AWS access to IRSA, and fixed a Redis race condition dropping triage disposition rationales.</span></li>' +
       '</ul>' +
-      '<p class="mt-6 font-mono text-[0.55rem] text-stone-500 dark:text-vellum/40">Python \u00b7 PyTorch \u00b7 Hugging Face \u00b7 Go \u00b7 Redis \u00b7 Grafana \u00b7 Docker</p>' +
-      '</article>' +
-      '<article class="experience-card rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-stone-50/90 to-cream/70 p-6 shadow-sm dark:border-white/10 dark:from-plum/40 dark:to-void/80 md:p-8">' +
-      '<div class="flex flex-wrap items-start justify-between gap-4">' +
-      '<div><h3 class="font-display text-2xl italic text-inklight dark:text-vellum">Machine Learning Intern</h3><p class="mt-1 font-mono text-sm text-stone-600 dark:text-vellum/60">Alcyone Technologies \u00b7 Indore</p></div>' +
-      '<span class="rounded-full border border-cyan-500/25 bg-cyan-500/8 px-3 py-1 font-mono text-[0.6rem] text-cyan-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300/90">2023</span></div>' +
-      '<div class="mt-6 h-px w-full overflow-hidden bg-stone-200/80 dark:bg-white/8"><div class="pipeline-shimmer h-full w-full"></div></div>' +
-      '<ul class="mt-7 space-y-3 text-[0.95rem] leading-relaxed text-stone-700 dark:text-vellum/82">' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Developed multi-source ML data pipelines with <strong>Pandas</strong> and <strong>Scikit-learn</strong>.</span></li>' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Built <strong>XGBoost</strong> classification workflows and evaluation dashboards.</span></li>' +
-      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400/75">\u25c6</span><span>Documented reproducible experiments, metrics, and deployment-ready reports.</span></li>' +
+      '<div class="mt-5 flex flex-wrap gap-1.5">' +
+      skillPill('Python', 'python', 'net') + skillPill('Go', 'go', 'net') + skillPill('FastAPI', 'fastapi', 'net') + skillPill('LiveKit', '', 'speech') + skillPill('WebRTC', 'webrtc', 'net') + skillPill('SIP', '', 'speech') + skillPill('AWS', 'amazonwebservices', 'ops') + skillPill('MongoDB', 'mongodb', 'db') + skillPill('Redis', 'redis', 'db') +
+      '</div></article>' +
+      '<article class="experience-card rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-stone-50/90 to-cream/70 p-5 shadow-sm dark:border-white/12 dark:from-plum/50 dark:to-void/90 md:p-8">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3">' +
+      '<div><h3 class="font-display text-2xl italic text-inklight dark:text-vellum">Data Curation &amp; Fine-tuning Engineer <span class="font-sans text-sm not-italic text-stone-500 dark:text-[#C8BDB4]">(Intern)</span></h3><p class="mt-1 font-mono text-xs text-stone-600 dark:text-[#C8BDB4] sm:text-sm">Outcomes AI \u00b7 Jan 2025 \u2014 Dec 2025</p></div>' +
+      '</div>' +
+      '<div class="mt-5 h-px w-full overflow-hidden bg-stone-200/80 dark:bg-white/10"><div class="pipeline-shimmer h-full w-full"></div></div>' +
+      '<ul class="mt-6 space-y-3 text-[0.92rem] leading-relaxed text-stone-700 dark:text-[#EAE0D5]">' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Built an S3-to-alignment speech curation pipeline, publishing 3,474 clinical utterances (~17 hours) for speech-model training.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Benchmarked ASR systems on a 610-utterance clinical gold set using Word Error Rate (WER) and medical-term error rate to guide model selection.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Extended AI-facing FHIR query APIs with leaner JSON payloads (null-stripping, LOINC decoding) and Redis-cached medical history summaries.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Built EMR comprehension for athenahealth and Oracle Cerner across 16 FHIR resource types, adding field-level encryption and a Motor-to-PyMongo migration.</span></li>' +
       '</ul>' +
-      '<p class="mt-6 font-mono text-[0.55rem] text-stone-500 dark:text-vellum/40">Python \u00b7 Scikit-learn \u00b7 XGBoost \u00b7 NumPy \u00b7 Pandas</p>' +
-      '</article>' +
+      '<div class="mt-5 flex flex-wrap gap-1.5">' +
+      skillPill('Python', 'python', 'net') + skillPill('PyTorch', 'pytorch', 'brain') + skillPill('ASR / WER', '', 'speech') + skillPill('FHIR', '', 'health') + skillPill('athenahealth', '', 'health') + skillPill('Oracle Cerner', '', 'health') + skillPill('Redis', 'redis', 'db') + skillPill('MongoDB', 'mongodb', 'db') +
+      '</div></article>' +
+      '<article class="experience-card rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-stone-50/90 to-cream/70 p-5 shadow-sm dark:border-white/12 dark:from-plum/50 dark:to-void/90 md:p-8">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3">' +
+      '<div><h3 class="font-display text-2xl italic text-inklight dark:text-vellum">Machine Learning Engineer <span class="font-sans text-sm not-italic text-stone-500 dark:text-[#C8BDB4]">(Intern)</span></h3><p class="mt-1 font-mono text-xs text-stone-600 dark:text-[#C8BDB4] sm:text-sm">Alcyone Technologies \u00b7 Jun 2023 \u2014 Jul 2023</p></div>' +
+      '</div>' +
+      '<div class="mt-5 h-px w-full overflow-hidden bg-stone-200/80 dark:bg-white/10"><div class="pipeline-shimmer h-full w-full"></div></div>' +
+      '<ul class="mt-6 space-y-3 text-[0.92rem] leading-relaxed text-stone-700 dark:text-[#EAE0D5]">' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Cleaned and unified datasets across 10 sources using Python, Pandas, and Scikit-learn for downstream modeling.</span></li>' +
+      '<li class="flex gap-3"><span class="mt-[2px] text-cyan-600 dark:text-cyan-400">\u25c6</span><span>Trained and tuned Scikit-learn and XGBoost classifiers, documenting ROC-AUC and precision-recall benchmarks for the research team.</span></li>' +
+      '</ul>' +
+      '<div class="mt-5 flex flex-wrap gap-1.5">' +
+      skillPill('Python', 'python', 'net') + skillPill('Scikit-learn', 'scikitlearn', 'brain') + skillPill('XGBoost', '', 'xgboost') + skillPill('Pandas', 'pandas', 'xgboost') + skillPill('NumPy', 'numpy', 'xgboost') +
+      '</div></article>' +
       '</div></section>',
 
     projects:
-      '<section class="projects-section">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400/75">Projects</p>' +
+      '<section class="projects-section flex min-h-0 flex-1 flex-col md:overflow-y-auto">' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400">IV \u00b7 Projects</p>' +
       '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Artifacts</h2>' +
-      '<div class="projects-grid mt-6 sm:mt-10">' +
-      '<a href="https://github.com/devyani08/milvus-raptor-indexing-RAG" target="_blank" rel="noopener noreferrer" class="project-card group">' +
-      '<div class="project-card-inner">' +
-      '<p class="project-card-kicker">Flagship \u00b7 RAG</p>' +
-      '<h3 class="project-card-title">Context-RAG</h3>' +
-      '<p class="project-card-description">Medical corpora Q&amp;A.</p>' +
-      '<p class="project-card-stack">Milvus \u00b7 SBERT \u00b7 BM25 \u00b7 RAPTOR \u00b7 Mixtral \u00b7 Streamlit</p>' +
-      '</div></a>' +
-      '<a href="https://github.com/devyani08/Web-kit" target="_blank" rel="noopener noreferrer" class="project-card group">' +
-      '<div class="project-card-inner">' +
-      '<p class="project-card-kicker">Tooling</p>' +
-      '<h3 class="project-card-title">WEBKIT</h3>' +
-      '<p class="project-card-description">React scaffolding automation.</p>' +
-      '<p class="project-card-stack">Python \u00b7 Tkinter \u00b7 HTML \u00b7 CSS \u00b7 JS \u00b7 React</p>' +
-      '</div></a>' +
-      '<a href="https://github.com/devyani08/note-taking-app" target="_blank" rel="noopener noreferrer" class="project-card group">' +
-      '<div class="project-card-inner">' +
-      '<p class="project-card-kicker">Product</p>' +
-      '<h3 class="project-card-title">Fenix Potion</h3>' +
-      '<p class="project-card-description">Hierarchical notes taking app with PDF export.</p>' +
-      '<p class="project-card-stack">Python \u00b7 Streamlit \u00b7 Markdown \u00b7 Notes</p>' +
-      '</div></a>' +
+      '<div class="mt-6 space-y-5 sm:mt-8">' +
+      '<article class="project-card">' +
+      '<p class="project-card-kicker">01 \u00b7 Real-Time Voice</p>' +
+      '<h3 class="project-card-title">Navigator Voice Pipeline</h3>' +
+      '<p class="project-card-description">Clinical voice runtime supporting browser WebRTC dispositions without telephony transfers while keeping phone calls on SIP.</p>' +
+      '<div class="mt-4 flex flex-wrap gap-1.5">' +
+      skillPill('Python', 'python') + skillPill('LiveKit', '') + skillPill('WebRTC', 'webrtc') + skillPill('SIP', '') + skillPill('Redis', 'redis') +
+      '</div>' +
+      '<details class="project-arch mt-4 border-t border-stone-200/70 pt-3 dark:border-white/10">' +
+      '<summary class="flex min-h-[36px] items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300"><span>Architecture notes</span><span class="arch-chevron">\u25b8</span></summary>' +
+      '<p class="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-[#EAE0D5]">Resolved a dual-writer Redis race with an atomic <code>WATCH</code> merge, added a heuristic retrieval fallback when vector lookup fails, and configured bedside avatar agents (pain reassessment, vitals, patient redirect, ambient scribe) for a client rollout.</p>' +
+      '</details></article>' +
+      '<article class="project-card">' +
+      '<p class="project-card-kicker">02 \u00b7 Healthcare Data Infrastructure</p>' +
+      '<h3 class="project-card-title">FHIR Patient Ingestion Pipeline</h3>' +
+      '<p class="project-card-description">Event-driven S3-to-SQS ingestion architecture mapping tenant catalogs to validated FHIR resources.</p>' +
+      '<div class="mt-4 flex flex-wrap gap-1.5">' +
+      skillPill('Python', 'python') + skillPill('FastAPI', 'fastapi') + skillPill('AWS S3', 'amazons3') + skillPill('SQS', 'amazonsqs') + skillPill('MongoDB', 'mongodb') + skillPill('FHIR', '') +
+      '</div>' +
+      '<details class="project-arch mt-4 border-t border-stone-200/70 pt-3 dark:border-white/10">' +
+      '<summary class="flex min-h-[36px] items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300"><span>Architecture notes</span><span class="arch-chevron">\u25b8</span></summary>' +
+      '<p class="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-[#EAE0D5]">S3 uploads trigger SQS messages processed concurrently by a long-polling consumer, requeuing only transient failures. Supports strict or partial validation, patient upserts, per-stage metadata tracking, and presigned URLs for rejected rows.</p>' +
+      '</details></article>' +
+      '<article class="project-card">' +
+      '<p class="project-card-kicker">03 \u00b7 Serverless LLM Automation</p>' +
+      '<h3 class="project-card-title">Clinical Call Summarization Service</h3>' +
+      '<p class="project-card-description">Template-driven AWS Lambda LLM summarizer replacing a low-code workflow with parity-tested outputs.</p>' +
+      '<div class="mt-4 flex flex-wrap gap-1.5">' +
+      skillPill('Python', 'python') + skillPill('AWS Lambda', 'awslambda') + skillPill('Docker', 'docker') + skillPill('LLMs', '') +
+      '</div>' +
+      '<details class="project-arch mt-4 border-t border-stone-200/70 pt-3 dark:border-white/10">' +
+      '<summary class="flex min-h-[36px] items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300"><span>Architecture notes</span><span class="arch-chevron">\u25b8</span></summary>' +
+      '<p class="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-[#EAE0D5]">Runs two parallel LLM completions with exponential backoff and jitter, returning JSON, Markdown, and HTML from a single request. Validated via a batch parity harness and decoupled template storage from inference so new templates ship without redeploys.</p>' +
+      '</details></article>' +
       '</div></section>',
 
     skills:
-      '<section class="relative flex min-h-0 flex-1 flex-col overflow-hidden">' +
-      '<div class="pointer-events-none relative z-10 max-w-xl">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-rose-600 dark:text-magenta-400/75">Skills</p>' +
-      '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Skills globe</h2>' +
+      '<section class="relative flex min-h-0 flex-1 flex-col md:overflow-hidden">' +
+      '<div class="relative z-10 flex flex-wrap items-end justify-between gap-4">' +
+      '<div>' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-rose-600 dark:text-magenta-400">V \u00b7 Skills</p>' +
+      '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Skills</h2>' +
       '</div>' +
-      '<div class="absolute inset-0">' +
+      '<div class="hidden items-center rounded-full border border-stone-300/70 bg-white/70 p-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] dark:border-white/15 dark:bg-void/60 md:inline-flex" role="group" aria-label="Skills view">' +
+      '<button type="button" data-skills-view="globe" class="skills-view-btn rounded-full bg-stone-900 px-3.5 py-1.5 text-cream transition dark:bg-cyan-500/25 dark:text-cyan-300">Globe</button>' +
+      '<button type="button" data-skills-view="index" class="skills-view-btn rounded-full px-3.5 py-1.5 text-stone-600 transition hover:text-inklight dark:text-[#C8BDB4] dark:hover:text-vellum">Skills</button>' +
+      '</div>' +
+      '</div>' +
+      '<div id="skillsGlobeView" class="relative mt-4 hidden min-h-[340px] flex-1 md:block">' +
       '<canvas id="skillsCanvas" class="h-full w-full cursor-grab active:cursor-grabbing"></canvas>' +
+      '</div>' +
+      '<div id="skillsLedgerView" class="mt-6 divide-y divide-stone-200/70 overflow-y-auto rounded-2xl border border-stone-200/80 bg-white/80 dark:divide-white/12 dark:border-white/15 dark:bg-ink/85 sm:mt-8 md:hidden">' +
+      STACK_LEDGER_HTML +
       '</div></section>',
 
     github:
       '<section class="flex min-h-0 flex-1 flex-col">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400/75">GitHub</p>' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400">VI \u00b7 GitHub</p>' +
       '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Contributions</h2>' +
-      '<p class="mt-3 max-w-2xl text-sm text-stone-600 dark:text-vellum/55">Live contribution tiles from <a class="underline decoration-cyan-500/35" href="https://github.com/devyani089" target="_blank" rel="noopener noreferrer">devyani089</a>.</p>' +
-      '<div class="mt-5 rounded-2xl border border-stone-200/70 bg-white/75 p-3 sm:mt-8 sm:p-4 dark:border-white/10 dark:bg-void/45 md:p-6">' +
+      '<p class="mt-3 max-w-2xl text-sm text-stone-600 dark:text-[#C8BDB4]">Live contribution ledger from <a class="underline decoration-cyan-500/45 dark:text-cyan-300" href="https://github.com/devyani089" target="_blank" rel="noopener noreferrer">github.com/devyani089</a>.</p>' +
+      '<div class="mt-5 rounded-2xl border border-stone-200/70 bg-white/75 p-4 sm:mt-8 dark:border-white/12 dark:bg-void/60 md:p-6">' +
       '<div class="mb-4 flex flex-wrap items-center justify-between gap-3">' +
-      '<p id="github-total" class="font-mono text-xs text-stone-500 dark:text-vellum/55">Loading contribution totals...</p>' +
-      '<a href="https://github.com/devyani089" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">View profile</a>' +
+      '<p id="github-total" class="font-mono text-xs text-stone-500 dark:text-[#EAE0D5]">Loading contribution totals...</p>' +
+      '<a href="https://github.com/devyani089" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">View profile \u2197</a>' +
       '</div>' +
       '<div id="github-years" class="mb-3 flex flex-wrap gap-2"></div>' +
-      '<div id="github-graph" class="overflow-hidden rounded-xl border border-stone-200/60 p-3 dark:border-white/10" style="background:var(--gh-surface)"><p class="py-6 text-center font-mono text-xs text-stone-500 dark:text-vellum/45">Loading tiles...</p></div>' +
-      '<div class="mt-4 flex items-center justify-end gap-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-stone-500 dark:text-vellum/45">' +
+      '<div id="github-graph" class="overflow-x-auto rounded-xl border border-stone-200/60 p-3 dark:border-white/12" style="background:var(--gh-surface)"><p class="py-6 text-center font-mono text-xs text-stone-500 dark:text-[#C8BDB4]">Loading tiles...</p></div>' +
+      '<div class="mt-4 flex items-center justify-end gap-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-stone-500 dark:text-[#C8BDB4]">' +
       '<span>Less</span>' +
       '<span class="h-3 w-3 rounded-[2px]" style="background:var(--gh-tile-0);border:1px solid var(--gh-tile-stroke)"></span>' +
       '<span class="h-3 w-3 rounded-[2px]" style="background:var(--gh-tile-1);border:1px solid var(--gh-tile-stroke)"></span>' +
@@ -136,83 +209,83 @@
 
     education:
       '<section>' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400/75">Education</p>' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-400">VII \u00b7 Education &amp; Certifications</p>' +
       '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Foundation</h2>' +
-      '<div class="mt-6 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-2">' +
-      '<div class="rounded-2xl border border-stone-200/80 bg-white/90 p-5 shadow-sm sm:p-8 dark:border-white/10 dark:bg-ink/70">' +
-      '<p class="font-mono text-[0.55rem] text-rose-600 dark:text-magenta-400/80">In progress</p>' +
-      '<h3 class="mt-2 font-display text-xl italic sm:text-2xl">M.Sc. Mathematics</h3>' +
-      '<p class="mt-2 text-sm text-stone-600 dark:text-vellum/65 sm:text-base">Rabindranath Tagore University \u00b7 Bhopal</p>' +
-      '<p class="mt-3 font-mono text-[0.6rem] text-stone-500 dark:text-vellum/40 sm:mt-4">2024 \u2014 2026</p></div>' +
-      '<div class="rounded-2xl border border-stone-200/80 bg-white/90 p-5 shadow-sm sm:p-8 dark:border-white/10 dark:bg-ink/70">' +
-      '<p class="font-mono text-[0.55rem] text-cyan-700 dark:text-cyan-400/80">B.Tech \u00b7 CSE</p>' +
-      '<h3 class="mt-2 font-display text-xl italic sm:text-2xl">Computer Science &amp; Engineering</h3>' +
-      '<p class="mt-2 text-sm text-stone-600 dark:text-vellum/65 sm:text-base">Truba Institute of Engineering and IT \u00b7 Bhopal</p>' +
-      '<p class="mt-3 font-mono text-[0.6rem] text-stone-500 dark:text-vellum/40 sm:mt-4">2020 \u2014 2024 \u00b7 CGPA 8.35 / 10</p></div></div>' +
+      '<div class="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">' +
+      '<div class="rounded-2xl border border-stone-200/80 bg-white/90 p-5 shadow-sm sm:p-8 dark:border-white/12 dark:bg-ink/80">' +
+      '<p class="font-mono text-[0.6rem] text-cyan-700 dark:text-cyan-400">B.Tech \u00b7 Computer Science &amp; Engineering</p>' +
+      '<h3 class="mt-2 font-display text-xl italic dark:text-vellum sm:text-2xl">Truba Institute of Engineering and Information Technology</h3>' +
+      '<p class="mt-3 font-mono text-xs text-stone-500 dark:text-[#C8BDB4] sm:mt-4">Dec 2020 \u2014 Jun 2024 \u00b7 CGPA 8.35 / 10.0</p></div>' +
+      '<div class="rounded-2xl border border-stone-200/80 bg-white/90 p-5 shadow-sm sm:p-8 dark:border-white/12 dark:bg-ink/80">' +
+      '<p class="font-mono text-[0.6rem] text-rose-600 dark:text-magenta-400">Certifications (Oracle \u00b7 2025)</p>' +
+      '<ul class="mt-3 space-y-2.5 text-sm text-stone-700 dark:text-[#EAE0D5]">' +
+      '<li class="flex gap-2.5"><span class="text-cyan-600 dark:text-cyan-400">\u25c6</span><a href="https://www.linkedin.com/in/devyani-arya-4a8500210/details/certifications/" target="_blank" rel="noopener noreferrer" class="underline decoration-cyan-500/35 underline-offset-4 hover:text-cyan-700 dark:hover:text-cyan-300">OCI Certified Foundations Associate \u2197</a></li>' +
+      '<li class="flex gap-2.5"><span class="text-cyan-600 dark:text-cyan-400">\u25c6</span><a href="https://www.linkedin.com/in/devyani-arya-4a8500210/details/certifications/" target="_blank" rel="noopener noreferrer" class="underline decoration-cyan-500/35 underline-offset-4 hover:text-cyan-700 dark:hover:text-cyan-300">OCI AI Foundations Associate \u2197</a></li>' +
+      '<li class="flex gap-2.5"><span class="text-cyan-600 dark:text-cyan-400">\u25c6</span><a href="https://www.linkedin.com/in/devyani-arya-4a8500210/details/certifications/" target="_blank" rel="noopener noreferrer" class="underline decoration-cyan-500/35 underline-offset-4 hover:text-cyan-700 dark:hover:text-cyan-300">Oracle Database Management Foundations Associate \u2197</a></li>' +
+      '</ul></div></div>' +
       '</section>',
 
     connect:
       '<section class="flex min-h-0 flex-1 flex-col">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-rose-600 dark:text-magenta-400/75">Contact for work</p>' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-rose-600 dark:text-magenta-400">VIII \u00b7 Connect</p>' +
       '<h2 class="mt-4 font-display text-3xl font-medium italic text-inklight dark:text-vellum sm:text-4xl md:text-5xl">Let\u2019s connect</h2>' +
-      '<p class="mt-4 max-w-2xl text-sm text-stone-600 dark:text-vellum/75 sm:mt-6 sm:text-base">I partner on healthcare AI, RAG architecture, LLM programs, and products that require both rigor and taste. If that resonates, send a note.</p>' +
-      '<form id="workForm" class="mt-6 max-w-lg space-y-4 sm:mt-10 sm:space-y-5">' +
+      '<p class="mt-4 max-w-2xl text-sm text-stone-600 dark:text-[#EAE0D5] sm:mt-6 sm:text-base">I build production healthcare AI, real-time voice platforms, and backend data systems. Open to engineering roles and technical conversations\u2014reach out directly.</p>' +
+      '<form id="workForm" class="mt-6 max-w-lg space-y-4 sm:mt-8 sm:space-y-5">' +
       '<input type="hidden" name="access_key" value="2e6951be-fc65-443a-b2b1-e1c6478b0bdd" />' +
       '<input type="hidden" name="subject" value="Portfolio Inquiry" />' +
       '<input type="hidden" name="from_name" value="Portfolio Contact Form" />' +
       '<div class="hidden"><input type="checkbox" name="botcheck" /></div>' +
-      '<div><label class="font-mono text-[0.55rem] uppercase tracking-wider text-stone-500 dark:text-vellum/50" for="wfName">Name</label><input id="wfName" name="name" type="text" required class="mt-2 w-full rounded-xl border border-stone-200/90 bg-white px-4 py-3 text-inklight placeholder:text-stone-400 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-void/60 dark:text-vellum dark:placeholder:text-vellum/35" placeholder="Your name" /></div>' +
-      '<div><label class="font-mono text-[0.55rem] uppercase tracking-wider text-stone-500 dark:text-vellum/50" for="wfEmail">Email</label><input id="wfEmail" name="email" type="email" required class="mt-2 w-full rounded-xl border border-stone-200/90 bg-white px-4 py-3 text-inklight focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-void/60 dark:text-vellum" placeholder="you@domain.com" /></div>' +
-      '<div><label class="font-mono text-[0.55rem] uppercase tracking-wider text-stone-500 dark:text-vellum/50" for="wfMsg">Message</label><textarea id="wfMsg" name="message" rows="4" required class="mt-2 w-full resize-none rounded-xl border border-stone-200/90 bg-white px-4 py-3 text-inklight focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-void/60 dark:text-vellum" placeholder="Role, timeline, what you are building\u2026"></textarea></div>' +
-      '<button type="submit" id="wfSubmit" class="magnetic w-full rounded-full border border-stone-900 bg-stone-900 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-cream transition hover:bg-stone-800 dark:border-cyan-500/40 dark:bg-cyan-500/20 dark:text-cyan-100 dark:hover:bg-cyan-500/30">Send inquiry</button>' +
+      '<div><label class="font-mono text-[0.55rem] uppercase tracking-wider text-stone-500 dark:text-[#C8BDB4]" for="wfName">Name</label><input id="wfName" name="name" type="text" required class="mt-2 w-full rounded-xl border border-stone-200/90 bg-white px-4 py-3 text-inklight placeholder:text-stone-400 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-void/70 dark:text-vellum dark:placeholder:text-[#C8BDB4]/50" placeholder="Your name" /></div>' +
+      '<div><label class="font-mono text-[0.55rem] uppercase tracking-wider text-stone-500 dark:text-[#C8BDB4]" for="wfEmail">Email</label><input id="wfEmail" name="email" type="email" required class="mt-2 w-full rounded-xl border border-stone-200/90 bg-white px-4 py-3 text-inklight focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-void/70 dark:text-vellum" placeholder="you@domain.com" /></div>' +
+      '<div><label class="font-mono text-[0.55rem] uppercase tracking-wider text-stone-500 dark:text-[#C8BDB4]" for="wfMsg">Message</label><textarea id="wfMsg" name="message" rows="4" required class="mt-2 w-full resize-none rounded-xl border border-stone-200/90 bg-white px-4 py-3 text-inklight focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/30 dark:border-white/15 dark:bg-void/70 dark:text-vellum" placeholder="Role, timeline, what you are building\u2026"></textarea></div>' +
+      '<button type="submit" id="wfSubmit" class="magnetic min-h-[44px] w-full rounded-full border border-stone-900 bg-stone-900 py-3 font-mono text-xs uppercase tracking-[0.2em] text-cream transition hover:bg-stone-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-300 dark:hover:bg-cyan-500/30">Send inquiry</button>' +
       '<p id="wfStatus" class="mt-3 px-4 py-2 font-mono text-xs flex items-center gap-2" style="display:none;opacity:0;transition:opacity 0.4s ease"></p>' +
       '</form>' +
-      '<div class="mt-6 flex flex-wrap items-center gap-3 border-t border-stone-200/80 pt-6 sm:mt-10 sm:pt-8 dark:border-white/10">' +
-      '<a href="mailto:devyaniarya77@gmail.com" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/70 dark:text-vellum/70 dark:hover:border-cyan-400/35 dark:hover:text-cyan-300" aria-label="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>' +
-      '<a href="https://github.com/devyani089" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/70 dark:text-vellum/70 dark:hover:border-cyan-400/35 dark:hover:text-cyan-300" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.2 3.3 9.6 8 11.2.6.1.8-.2.8-.6v-2.1c-3.3.8-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.5 11.5 0 0 0 8-11.2A11.5 11.5 0 0 0 12 .5z"/></svg></a>' +
-      '<a href="https://linkedin.com/in/devyani-arya-4a8500210/" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/70 dark:text-vellum/70 dark:hover:border-cyan-400/35 dark:hover:text-cyan-300" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45H16.9v-5.57c0-1.33 0-3.04-1.85-3.04s-2.14 1.45-2.14 2.94v5.67H9.36V9h3.4v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43A2.06 2.06 0 1 1 5.34 3.3a2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>' +
-      '<a href="https://x.com/TheCorruptFile" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/70 dark:text-vellum/70 dark:hover:border-cyan-400/35 dark:hover:text-cyan-300" aria-label="X / Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>' +
+      '<div class="mt-6 flex flex-wrap items-center gap-3 border-t border-stone-200/80 pt-6 sm:mt-8 sm:pt-8 dark:border-white/12">' +
+      '<a href="mailto:devyaniarya77@gmail.com" class="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/80 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:text-cyan-300" aria-label="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>' +
+      '<a href="https://github.com/devyani08" target="_blank" rel="noopener noreferrer" class="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/80 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:text-cyan-300" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.2c0 5.2 3.3 9.6 8 11.2.6.1.8-.2.8-.6v-2.1c-3.3.8-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.5 11.5 0 0 0 8-11.2A11.5 11.5 0 0 0 12 .5z"/></svg></a>' +
+      '<a href="https://linkedin.com/in/devyani-arya-4a8500210/" target="_blank" rel="noopener noreferrer" class="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/80 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:text-cyan-300" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45H16.9v-5.57c0-1.33 0-3.04-1.85-3.04s-2.14 1.45-2.14 2.94v5.67H9.36V9h3.4v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43A2.06 2.06 0 1 1 5.34 3.3a2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>' +
+      '<a href="https://x.com/TheCorruptFile" target="_blank" rel="noopener noreferrer" class="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/80 bg-white/90 text-stone-700 transition hover:border-cyan-500/35 hover:text-cyan-700 dark:border-white/15 dark:bg-ink/80 dark:text-[#EAE0D5] dark:hover:border-cyan-400/50 dark:hover:text-cyan-300" aria-label="X / Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>' +
       '</div></section>',
 
     colophon:
       '<section class="flex min-h-[40vh] flex-col justify-end">' +
-      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-stone-500 dark:text-vellum/45">Colophon</p>' +
-      '<p class="mt-6 font-display text-3xl italic text-inklight dark:text-vellum/90"> </p>' +
-      '<p class="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.45em] text-cyan-700 dark:text-cyan-500/50">Printed in the Neural Cloud</p>' +
-      '<p class="mt-6 text-sm text-stone-600 dark:text-vellum/55">Bengaluru \u00b7 India</p>' +
-      '<p class="mt-8 font-mono text-[0.55rem] text-stone-400 dark:text-vellum/30">\u00a9 2026 Devyani Arya</p>' +
+      '<p class="font-mono text-[0.6rem] uppercase tracking-[0.35em] text-stone-500 dark:text-magenta-400">IX \u00b7 Colophon</p>' +
+      '<p class="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.45em] text-cyan-700 dark:text-cyan-400">Printed in the Neural Cloud</p>' +
+      '<p class="mt-6 text-sm text-stone-600 dark:text-[#EAE0D5]">Bengaluru \u00b7 India</p>' +
+      '<p class="mt-8 font-mono text-[0.55rem] text-stone-400 dark:text-[#C8BDB4]">\u00a9 2026 Devyani Arya</p>' +
       '</section>'
   };
 
   var LOBEHUB_CDN = 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@latest/dark';
-  var NODE_ICON_1 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23C2A06B' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='56' cy='56' r='12'/%3E%3Cline x1='33' y1='33' x2='47' y2='47'/%3E%3C/svg%3E";
-  var NODE_ICON_2 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%235F727E' stroke-width='3'%3E%3Ccircle cx='20' cy='40' r='12'/%3E%3Ccircle cx='60' cy='40' r='16'/%3E%3Cline x1='32' y1='40' x2='44' y2='40'/%3E%3C/svg%3E";
+  var NODE_ICON_1 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23E5BD76' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='56' cy='56' r='12'/%3E%3Cline x1='33' y1='33' x2='47' y2='47'/%3E%3C/svg%3E";
+  var NODE_ICON_2 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%235ED3E8' stroke-width='3'%3E%3Ccircle cx='20' cy='40' r='12'/%3E%3Ccircle cx='60' cy='40' r='16'/%3E%3Cline x1='32' y1='40' x2='44' y2='40'/%3E%3C/svg%3E";
   var GLOBE_SKILLS = [
     { name: 'Python', slug: 'python', color: '#3776AB' },
     { name: 'Go', slug: 'go', color: '#00ADD8' },
+    { name: 'FastAPI', slug: 'fastapi', color: '#009688' },
+    { name: 'LiveKit', slug: '', color: '#5ED3E8', iconUrl: NODE_ICON_2 },
+    { name: 'WebRTC', slug: 'webrtc', color: '#E5BD76' },
     { name: 'PyTorch', slug: 'pytorch', color: '#EE4C2C' },
-    { name: 'Hugging Face', slug: 'huggingface', color: '#FFD21E', iconUrl: LOBEHUB_CDN + '/huggingface-color.png' },
     { name: 'Gemini', slug: 'googlegemini', color: '#4285F4' },
     { name: 'Milvus', slug: 'milvus', color: '#00B8A9' },
-    { name: 'LangChain', slug: 'langchain', color: '#1C3C3C' },
-    { name: 'PostgreSQL', slug: 'postgresql', color: '#4169E1' },
+    { name: 'FAISS', slug: '', color: '#5ED3E8', iconUrl: NODE_ICON_1 },
     { name: 'Redis', slug: 'redis', color: '#DC382D' },
     { name: 'MongoDB', slug: 'mongodb', color: '#47A248' },
-    { name: 'Elasticsearch', slug: 'elasticsearch', color: '#005571' },
     { name: 'Docker', slug: 'docker', color: '#2496ED' },
     { name: 'AWS', slug: 'aws', color: '#FF9900', iconUrl: LOBEHUB_CDN + '/aws.png' },
-    { name: 'Kafka', slug: 'apachekafka', color: '#FFFFFF' },
-    { name: 'gRPC', slug: 'grpc', color: '#4285F4' },
     { name: 'Git', slug: 'git', color: '#F05032' },
-    { name: 'RAG / RAPTOR', slug: '', color: '#C2A06B', iconUrl: NODE_ICON_1 },
-    { name: 'FHIR / HL7', slug: '', color: '#C2A06B', iconUrl: NODE_ICON_2 }
+    { name: 'RAG / LLM', slug: '', color: '#E5BD76', iconUrl: NODE_ICON_1 },
+    { name: 'FHIR / HL7', slug: '', color: '#5ED3E8', iconUrl: NODE_ICON_2 }
   ];
 
   var stack = document.getElementById('stack');
+  var allChapters = document.getElementById('allChapters');
   var tpl = document.getElementById('tPage');
   var ribbon = document.getElementById('ribbon');
   var pgLabel = document.getElementById('pgLabel');
   var skillsThree = { scene: null, renderer: null, camera: null, planets: [], globe: null, anim: 0, ro: null, active: false };
+  var skillsViewMode = 'globe';
   var githubLoaded = false;
   var flipAudioPool = [];
 
@@ -233,14 +306,56 @@
       sheet.style.zIndex = String(20 + i);
       frag.querySelector('.page-inner').innerHTML = CONTENT[p.id];
       stack.appendChild(frag);
+      if (allChapters) {
+        var wrap = document.createElement('div');
+        wrap.id = 'scan-' + p.id;
+        wrap.className = 'border-b border-stone-200/50 pb-10 dark:border-white/10';
+        wrap.innerHTML = CONTENT[p.id];
+        allChapters.appendChild(wrap);
+      }
     });
     PAGES.forEach(function (p, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'flex w-full items-baseline justify-between gap-2 rounded-md px-2 py-2.5 text-left text-stone-600 transition hover:bg-stone-200/60 hover:text-cyan-800 dark:text-vellum/70 dark:hover:bg-white/5 dark:hover:text-cyan-200';
+      b.className = 'flex min-h-[40px] w-full items-baseline justify-between gap-2 rounded-md px-2 py-2 text-left text-stone-600 transition hover:bg-stone-200/60 hover:text-cyan-800 dark:text-vellum/70 dark:hover:bg-white/5 dark:hover:text-cyan-200';
       b.innerHTML = '<span>' + p.label + '</span><span class="tabular-nums text-cyan-700 dark:text-cyan-400/80">' + p.roman + '</span>';
-      b.addEventListener('click', function () { go(i); closeToc(); });
+      b.addEventListener('click', function () {
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          var target = document.getElementById('scan-' + p.id);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          go(i);
+        }
+        closeToc();
+      });
       document.getElementById('tocNav').appendChild(b);
+    });
+    stack.querySelectorAll('.skills-view-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        skillsViewMode = btn.getAttribute('data-skills-view') || 'globe';
+        var globeView = stack.querySelector('#skillsGlobeView');
+        var ledgerView = stack.querySelector('#skillsLedgerView');
+        stack.querySelectorAll('.skills-view-btn').forEach(function (b) {
+          var on = b.getAttribute('data-skills-view') === skillsViewMode;
+          b.className = on
+            ? 'skills-view-btn rounded-full bg-stone-900 px-3.5 py-1.5 text-cream transition dark:bg-cyan-500/25 dark:text-cyan-200'
+            : 'skills-view-btn rounded-full px-3.5 py-1.5 text-stone-600 transition hover:text-inklight dark:text-vellum/65 dark:hover:text-vellum';
+        });
+        if (globeView && ledgerView) {
+          if (skillsViewMode === 'index') {
+            globeView.classList.remove('md:block');
+            globeView.classList.add('hidden');
+            ledgerView.classList.remove('md:hidden');
+            ledgerView.classList.add('block');
+            if (skillsThree.stop) skillsThree.stop();
+          } else {
+            globeView.classList.add('md:block');
+            ledgerView.classList.add('md:hidden');
+            ledgerView.classList.remove('block');
+            if (skillsThree.start) skillsThree.start();
+          }
+        }
+      });
     });
     var wf = document.getElementById('workForm');
     if (wf) {
@@ -496,7 +611,7 @@
   function updateUi() {
     ribbon.style.height = ((idx + 1) / PAGES.length) * 100 + '%';
     pgLabel.textContent = PAGES[idx].label;
-    document.title = PAGES[idx].label + ' —  ';
+    document.title = PAGES[idx].label + ' \u2014 Devyani Arya';
   }
 
   function initNetCanvas() {
@@ -698,17 +813,17 @@
         particleBlend: THREE.NormalBlending
       }
       : {
-        sphere1: '#C2A06B',
-        sphere2: '#6F838E',
-        sphere3: '#C2A06B',
-        glow1: [0.12, 0.08, 0.25],
-        glow2: [0.04, 0.15, 0.22],
-        ring1: '#C2A06B',
-        ring2: '#6F838E',
-        ring3: '#C2A06B',
-        ringOpacity: [0.18, 0.12, 0.1],
-        particles: ['#C2A06B', '#6F838E', '#B6AAA0', '#3A3138', '#FBF5EE'],
-        label: '#F1EAE2',
+        sphere1: '#E5BD76',
+        sphere2: '#5ED3E8',
+        sphere3: '#E5BD76',
+        glow1: [0.18, 0.12, 0.30],
+        glow2: [0.06, 0.24, 0.32],
+        ring1: '#E5BD76',
+        ring2: '#5ED3E8',
+        ring3: '#E5BD76',
+        ringOpacity: [0.24, 0.18, 0.14],
+        particles: ['#E5BD76', '#5ED3E8', '#F7F1E8', '#8CE8F5', '#FFFBF5'],
+        label: '#F7F1E8',
         spriteBlend: THREE.AdditiveBlending,
         particleBlend: THREE.AdditiveBlending
       };
@@ -1003,15 +1118,21 @@
           });
           if (!tileData.length) return;
           var total = tileData.reduce(function (sum, p) { return sum + (Number(p.count) || 0); }, 0);
-          totalEl.innerHTML = '<strong>' + total.toLocaleString() + '</strong> contributions in ' + yearKey;
+          var isMobile = window.innerWidth < 768;
+          if (isMobile && tileData.length > 112) {
+            tileData = tileData.slice(-112);
+            totalEl.innerHTML = '<strong>' + total.toLocaleString() + '</strong> contributions in ' + yearKey + ' (showing recent 16 weeks)';
+          } else {
+            totalEl.innerHTML = '<strong>' + total.toLocaleString() + '</strong> contributions in ' + yearKey;
+          }
 
-          var first = new Date(yearKey + '-01-01T00:00:00Z');
+          var first = new Date(tileData[0].date + 'T00:00:00Z');
           var padding = first.getUTCDay();
           var totalCols = Math.ceil((padding + tileData.length) / 7);
           var maxW = Math.max(container.clientWidth - 8, 220);
-          var gap = maxW < 420 ? 1.5 : 3;
-          var cell = (maxW - (totalCols - 1) * gap) / totalCols;
-          if (cell < 2) {
+          var gap = isMobile ? 3 : (maxW < 420 ? 1.5 : 3);
+          var cell = isMobile ? 14 : (maxW - (totalCols - 1) * gap) / totalCols;
+          if (!isMobile && cell < 2) {
             gap = 1;
             cell = (maxW - (totalCols - 1) * gap) / totalCols;
           }
@@ -1092,10 +1213,10 @@
     var si = PAGES.map(function (p) { return p.id; }).indexOf('skills');
     var gi = PAGES.map(function (p) { return p.id; }).indexOf('github');
     if (skillsThree.start) {
-      if (idx === si) skillsThree.start();
+      if (idx === si && skillsViewMode === 'globe' && !window.matchMedia('(max-width: 767px)').matches) skillsThree.start();
       else skillsThree.stop();
     }
-    if (idx === gi) initGithubContributions();
+    if (idx === gi || window.matchMedia('(max-width: 767px)').matches) initGithubContributions();
   }
 
   var tocEl = document.getElementById('toc');
@@ -1126,7 +1247,7 @@
     }
     try { localStorage.setItem('codexTheme', light ? 'light' : 'dark'); } catch (e) {}
     var si = PAGES.map(function (p) { return p.id; }).indexOf('skills');
-    if (idx === si && document.getElementById('skillsCanvas')) {
+    if (idx === si && skillsViewMode === 'globe' && document.getElementById('skillsCanvas')) {
       initSkillsThree();
       if (skillsThree.start) skillsThree.start();
     }
@@ -1170,7 +1291,15 @@
   })();
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (t && t.getAttribute && t.getAttribute('data-go')) go(parseInt(t.getAttribute('data-go'), 10));
+    if (t && t.getAttribute && t.getAttribute('data-go')) {
+      var targetIdx = parseInt(t.getAttribute('data-go'), 10);
+      if (window.matchMedia('(max-width: 767px)').matches && PAGES[targetIdx]) {
+        var el = document.getElementById('scan-' + PAGES[targetIdx].id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        go(targetIdx);
+      }
+    }
     if (!audioUnlocked) {
       audioUnlocked = true;
       try {
@@ -1183,7 +1312,7 @@
   var codexPanel = document.getElementById('codexPanel');
   var codexFab = document.getElementById('codexFab');
   var codexInput = document.getElementById('codexQ');
-  var codexAnswer = document.getElementById('codexA');
+  var codexThread = document.getElementById('codexThread');
 
   function openCodex() {
     codexPanel.classList.remove('hidden');
@@ -1204,92 +1333,71 @@
   });
 
   var FAQ = [
-    { k: ['work', 'outcomes', 'job', 'company'], a: 'She engineers data curation and model fine-tuning at OutcomesAI in Bengaluru \u2014 RAG, OCR, and clinical integrations.' },
-    { k: ['rag', 'context', 'retrieval'], a: 'Context-RAG: hybrid retrieval over medical textbooks with Milvus, SBERT, BM25, and RAPTOR-class indexing.' },
-    { k: ['webkit'], a: 'WEBKIT automates React project scaffolding \u2014 faster setup with Python and Tkinter.' },
-    { k: ['phi', 'llm', 'fine', 'model', 'ai'], a: 'She fine-tunes Phi-4 and works across LLaMA-class stacks and Gemini in production paths.' },
-    { k: ['fhir', 'hl7', 'epic', 'health', 'clinical', 'medical'], a: 'FHIR R2 and HL7 for AthenaHealth and Epic \u2014 production interoperability.' },
-    { k: ['email', 'contact', 'reach', 'hire', 'connect'], a: 'devyaniarya77@gmail.com \u2014 open to selective connections.' },
-    { k: ['skill', 'stack', 'tech', 'language', 'tool'], a: 'Python, Go, PyTorch, Hugging Face, Milvus, LangChain, Docker, Redis, PostgreSQL, gRPC, AWS, and more.' },
-    { k: ['education', 'degree', 'university', 'college'], a: 'B.Tech in CSE from Truba Institute (CGPA 8.35) and M.Sc. Mathematics in progress at Rabindranath Tagore University.' },
-    { k: ['project', 'fenix', 'potion', 'note'], a: 'Fenix Potion: a hierarchical note-taking app with PDF export, built with Python and Streamlit.' },
-    { k: ['who', 'about', 'intro', 'tell'], a: 'Devyani Arya \u2014 Software Engineer & AI Product innovator specializing in healthcare AI, RAG, and LLM fine-tuning at OutcomesAI, Bengaluru.' },
-    { k: ['experience', 'intern', 'alcyone'], a: 'ML Intern at Alcyone Technologies (2023) \u2014 built data pipelines with Pandas, Scikit-learn, and XGBoost.' },
-    { k: ['github', 'contribution', 'repo'], a: 'Active on GitHub at github.com/devyani089 \u2014 contributions across AI/ML and tooling projects.' },
-    { k: ['resume', 'cv', 'pdf'], a: 'Download the resume PDF from the cover page or via the "R\u00e9sum\u00e9 PDF" button.' }
+    { k: ['work', 'outcomes', 'job', 'company', 'role'], a: 'Software Engineer, Product at OutcomesAI (Dec 2025\u2014Present): multi-tenant FHIR pipelines, LiveKit WebRTC/SIP voice agents, Microsoft Entra ID SSO, and AWS Lambda LLM summarization.' },
+    { k: ['voice', 'livekit', 'webrtc', 'sip', 'navigator'], a: 'Navigator Voice Pipeline: real-time WebRTC & SIP clinical calling runtime with atomic Redis WATCH merges, heuristic retrieval fallback, and bedside avatar agents.' },
+    { k: ['fhir', 'ingestion', 'emr', 'epic', 'athena', 'cerner', 'health', 'clinical'], a: 'Multi-tenant FHIR patient ingestion (FastAPI, S3, SQS, MongoDB) and EMR integrations across athenahealth and Oracle Cerner (16 FHIR resource types).' },
+    { k: ['llm', 'summar', 'lambda', 'ai', 'rag'], a: 'Template-driven LLM summarization on AWS Lambda with parallel completions, plus RAG (Milvus, FAISS, SBERT) and ASR evaluation (WER).' },
+    { k: ['sso', 'entra', 'oidc', 'auth'], a: 'Implemented Microsoft Entra ID SSO beside Google in a Node.js OIDC service with per-tenant IdP policies and single-use desktop handoff codes.' },
+    { k: ['email', 'contact', 'reach', 'hire', 'connect'], a: 'devyaniarya77@gmail.com \u2014 open to engineering roles and technical conversations.' },
+    { k: ['skill', 'stack', 'tech', 'language', 'tool'], a: 'Python, Go, FastAPI, LiveKit, WebRTC, SIP, PyTorch, Milvus, FAISS, MongoDB, Redis, AWS (S3, SQS, Lambda), GCP (Vertex AI).' },
+    { k: ['education', 'degree', 'university', 'college', 'cert'], a: 'B.Tech in CSE from Truba Institute of Engineering and IT (CGPA 8.35/10), plus 3 Oracle 2025 Foundations certifications (OCI, OCI AI, Oracle DB).' },
+    { k: ['who', 'about', 'intro', 'tell'], a: 'Devyani Arya \u2014 2 years of experience building healthcare AI systems spanning clinical data ingestion, EMR integrations, real-time voice workflows, and LLM automation.' },
+    { k: ['experience', 'intern', 'alcyone'], a: 'Previously Data Curation & Fine-tuning Engineer Intern at OutcomesAI (2025) and ML Engineer at Alcyone Technologies (2023).' },
+    { k: ['github', 'contribution', 'repo'], a: 'Repos at github.com/devyani08 and live contribution ledger at github.com/devyani089.' },
+    { k: ['resume', 'cv', 'pdf'], a: 'Download the r\u00e9sum\u00e9 PDF from the Cover chapter.' }
   ];
 
-  function answerCodex() {
-    var q = (codexInput.value || '').toLowerCase().trim();
-    if (!q) {
-      codexAnswer.textContent = 'Type a question first \u2014 try "What does she do?" or "RAG experience".';
-      return;
-    }
+  function appendBubble(text, isUser) {
+    if (!codexThread) return;
+    var msg = document.createElement('div');
+    msg.className = isUser
+      ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-stone-900 px-3.5 py-2 text-xs text-cream dark:bg-cyan-500/25 dark:text-cyan-100'
+      : 'mr-auto max-w-[92%] rounded-2xl rounded-bl-sm border border-stone-200/70 bg-white/85 px-3.5 py-2.5 text-xs leading-relaxed text-inklight dark:border-white/12 dark:bg-white/5 dark:text-vellum/90';
+    msg.textContent = text;
+    codexThread.appendChild(msg);
+    codexThread.scrollTop = codexThread.scrollHeight;
+  }
+
+  function answerCodex(preset) {
+    var raw = typeof preset === 'string' ? preset : codexInput.value;
+    var q = (raw || '').trim();
+    if (!q) return;
+    appendBubble(q, true);
+    if (typeof preset !== 'string') codexInput.value = '';
+    var lower = q.toLowerCase();
     var ans = '';
     outer: for (var i = 0; i < FAQ.length; i++) {
       for (var j = 0; j < FAQ[i].k.length; j++) {
-        if (q.indexOf(FAQ[i].k[j]) !== -1) { ans = FAQ[i].a; break outer; }
+        if (lower.indexOf(FAQ[i].k[j]) !== -1) { ans = FAQ[i].a; break outer; }
       }
     }
-    if (!ans) ans = 'No match found. Try: RAG, skills, education, FHIR, projects, contact, or "who is she?"';
-    codexAnswer.textContent = ans;
+    if (!ans) ans = 'Try asking about FHIR, LiveKit, Entra ID SSO, LLM summarization, skills, or education.';
+    appendBubble(ans, false);
   }
 
-  document.getElementById('codexAsk').addEventListener('click', answerCodex);
+  document.querySelectorAll('[data-codex-chip]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      answerCodex(chip.getAttribute('data-codex-chip') || '');
+    });
+  });
+  document.getElementById('codexAsk').addEventListener('click', function () { answerCodex(); });
   codexInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); answerCodex(); }
   });
-
-  function finishLoader(done) {
-    var loader = document.getElementById('pageLoader');
-    var pctEl = document.getElementById('loaderPct');
-    if (!loader || !pctEl) {
-      done();
-      return;
-    }
-    if (reduced) {
-      pctEl.textContent = '100%';
-      loader.classList.add('done');
-      loader.setAttribute('aria-busy', 'false');
-      done();
-      return;
-    }
-    var p = 0;
-    function tick() {
-      p += Math.random() * 22 + 7;
-      if (p > 100) p = 100;
-      pctEl.textContent = String(Math.floor(p)).padStart(2, '0') + '%';
-      if (p < 100) {
-        setTimeout(tick, 32 + Math.random() * 48);
-      } else {
-        setTimeout(function () {
-          loader.classList.add('done');
-          loader.setAttribute('aria-busy', 'false');
-          setTimeout(done, 720);
-        }, 120);
-      }
-    }
-    tick();
-  }
 
   build();
   layout();
   updateUi();
   ambientLines();
   requestAnimationFrame(magneticInit);
-
-  finishLoader(function () {
-    if (window.gsap && !reduced) {
-      gsap.set(sheets(), { transformPerspective: 1600 });
-      gsap.fromTo(sheets()[0], { rotateY: 85, opacity: 0 }, { duration: 1, rotateY: 0, opacity: 1, ease: 'power3.out' });
-      syncRest();
-    }
-    initNetCanvas();
-    initFloatCanvas();
-    initSkillsThree();
-    setDynamicPageActive();
-  });
-
+  if (window.gsap && !reduced) {
+    gsap.set(sheets(), { transformPerspective: 1600 });
+    syncRest();
+  }
+  initNetCanvas();
+  initFloatCanvas();
+  initSkillsThree();
+  setDynamicPageActive();
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && skillsThree.stop) skillsThree.stop();
     else setDynamicPageActive();
