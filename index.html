@@ -17,17 +17,17 @@
       theme: {
         extend: {
           colors: {
-            void: '#09080B',
-            ink: '#16121A',
-            plum: '#221D24',
-            orchid: '#2C252D',
+            void: '#07070A',
+            ink: '#121017',
+            plum: '#1C1722',
+            orchid: '#26202D',
             cyan: {
               50: '#F2F5F7',
               100: '#DEE6EA',
               200: '#C7D3D9',
-              300: '#AEBFC7',
-              400: '#8FA4AE',
-              500: '#6F838E',
+              300: '#8CE8F5',
+              400: '#5ED3E8',
+              500: '#38B6CC',
               600: '#5F727E',
               700: '#4E5F69',
               800: '#3E4C54',
@@ -37,9 +37,9 @@
               50: '#FBF7F0',
               100: '#F3E8D7',
               200: '#E6D2B0',
-              300: '#D8BA88',
-              400: '#CDAA72',
-              500: '#C2A06B',
+              300: '#EBD095',
+              400: '#E5BD76',
+              500: '#D4A85E',
               600: '#B08E5E',
               700: '#97663A',
               800: '#7D5532',
@@ -86,71 +86,79 @@
 <body class="min-h-full bg-cream font-sans text-inklight antialiased transition-colors duration-500 selection:bg-cyan-500/25 selection:text-inklight dark:bg-void dark:text-vellum dark:selection:text-white">
   <a href="#book" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[220] focus:rounded-md focus:bg-cyan-500 focus:px-3 focus:py-2 focus:text-void">Skip to codex</a>
 
-  <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-busy="true" aria-label="Loading portfolio">
-    <p class="loader-label">Loading</p>
-    <div id="loaderPct" class="loader-pct">00%</div>
-    <p class="loader-mark"> </p>
-  </div>
-
   <div id="bgPulse" class="pointer-events-none fixed inset-0 z-[3]" aria-hidden="true"></div>
-  <canvas id="netCanvas" class="pointer-events-none fixed inset-0 z-[4]" aria-hidden="true"></canvas>
-  <canvas id="floatCanvas" class="pointer-events-none fixed inset-0 z-[5]" aria-hidden="true"></canvas>
+  <canvas id="netCanvas" class="pointer-events-none fixed inset-0 z-[4] hidden md:block" aria-hidden="true"></canvas>
+  <canvas id="floatCanvas" class="pointer-events-none fixed inset-0 z-[5] hidden md:block" aria-hidden="true"></canvas>
   <div class="pointer-events-none fixed inset-0 z-[6] noise noise-anim opacity-30 dark:opacity-50" aria-hidden="true"></div>
-  <div id="ambient" class="pointer-events-none fixed inset-0 z-[7] overflow-hidden" aria-hidden="true"></div>
+  <div id="ambient" class="pointer-events-none fixed inset-0 z-[7] hidden overflow-hidden md:block" aria-hidden="true"></div>
 
-  <!-- Theme + sound + bot -->
+  <!-- Theme + sound (desktop opt-in) + bot -->
   <div class="fixed right-3 top-3 z-[125] flex items-center gap-2 md:right-6 md:top-5">
-    <button type="button" id="codexFab" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-200/35 bg-cream/90 p-0 text-inklight shadow-editorial backdrop-blur-md transition hover:scale-[1.03] dark:border-white/20 dark:bg-ink/95 dark:text-vellum dark:shadow-none" aria-label="Open ASK assistant" aria-expanded="false" aria-controls="codexPanel">
+    <button type="button" id="codexFab" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stone-200/35 bg-cream/90 p-0 text-inklight shadow-editorial backdrop-blur-md transition hover:scale-[1.03] dark:border-white/20 dark:bg-ink/95 dark:text-vellum dark:shadow-none md:h-10 md:w-10" aria-label="Open ASK assistant" aria-expanded="false" aria-controls="codexPanel">
       <svg class="block" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M4 5C4 3.89543 4.89543 3 6 3H14C16.2091 3 18 4.79086 18 7V12C18 14.2091 16.2091 16 14 16H9L5 20V7C4 7 4 6.10457 4 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
         <path d="M8 7H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
         <path d="M8 10.5H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
       </svg>
     </button>
-    <button type="button" id="soundBtn" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/25 bg-cream/90 text-[0.68rem] text-inklight shadow-editorial backdrop-blur-md transition hover:border-stone-300 dark:border-white/15 dark:bg-ink/90 dark:text-vellum/70 dark:shadow-none" aria-pressed="true" aria-label="Page turn sound on" title="Page sound">♪</button>
-    <button type="button" id="themeToggle" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/25 bg-cream/90 text-inklight shadow-editorial backdrop-blur-md transition hover:border-stone-300 dark:border-white/15 dark:bg-ink/90 dark:text-vellum" aria-label="Toggle light theme">
+    <button type="button" id="soundBtn" class="hidden h-10 w-10 items-center justify-center rounded-full border border-stone-200/25 bg-cream/90 text-[0.68rem] text-inklight shadow-editorial backdrop-blur-md transition hover:border-stone-300 dark:border-white/15 dark:bg-ink/90 dark:text-vellum/80 dark:shadow-none md:flex" aria-pressed="true" aria-label="Page turn sound on" title="Page sound">♪</button>
+    <button type="button" id="themeToggle" class="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/25 bg-cream/90 text-inklight shadow-editorial backdrop-blur-md transition hover:border-stone-300 dark:border-white/15 dark:bg-ink/90 dark:text-vellum md:h-10 md:w-10" aria-label="Toggle light theme">
       <svg id="iconSun" class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       <svg id="iconMoon" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
     </button>
   </div>
 
-  <div class="pointer-events-none fixed right-0 top-0 z-[90] flex h-full w-2.5 justify-center md:w-3.5" aria-hidden="true">
+  <div class="pointer-events-none fixed right-0 top-0 z-[90] hidden h-full w-2.5 justify-center md:flex md:w-3.5" aria-hidden="true">
     <div class="relative h-full w-full bg-gradient-to-b from-plum/90 to-orchid/50 dark:from-plum/90 dark:to-orchid/50" id="ribbonTrack">
-      <div id="ribbon" class="ribbon-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-cyan-500/75 to-rose-400/45 dark:from-cyan-500/75 dark:to-magenta-500/40" style="height:12.5%"></div>
+      <div id="ribbon" class="ribbon-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-cyan-500/75 to-rose-400/45 dark:from-cyan-500/75 dark:to-magenta-500/40" style="height:11.1%"></div>
       <div class="absolute -left-1 bottom-8 h-10 w-7 rounded-sm bg-gradient-to-br from-cyan-400/30 to-rose-400/25 shadow-holo md:-left-1.5 md:w-9 dark:from-cyan-400/30 dark:to-magenta-500/25"></div>
     </div>
   </div>
 
-  <aside id="toc" class="fixed left-0 top-0 z-[100] flex h-full w-[min(15rem,86vw)] -translate-x-full flex-col border-r border-stone-200/30 bg-cream/95 py-20 pl-4 pr-3 backdrop-blur-2xl transition-transform duration-500 dark:border-white/10 dark:bg-ink/95 md:translate-x-0 md:py-24 md:pl-5 dark:md:bg-ink/85" aria-label="Table of contents">
+  <aside id="toc" class="fixed left-0 top-0 z-[100] flex h-full w-[min(17rem,86vw)] -translate-x-full flex-col border-r border-stone-200/30 bg-cream/95 py-20 pl-5 pr-4 backdrop-blur-2xl transition-transform duration-500 dark:border-white/10 dark:bg-ink/95 md:w-[15rem] md:translate-x-0 md:py-24 md:pl-5 md:pr-3 dark:md:bg-ink/85" aria-label="Table of contents">
     <p class="font-mono text-[0.55rem] uppercase tracking-[0.4em] text-stone-500 dark:text-cyan-400/80">Index</p>
-    <nav id="tocNav" class="mt-6 flex flex-col gap-0.5 font-mono text-[0.7rem]"></nav>
-    <p class="mt-auto font-mono text-[0.5rem] leading-relaxed text-stone-400 dark:text-vellum/30">Sound can be muted, top right.</p>
+    <nav id="tocNav" class="mt-5 flex flex-col gap-0.5 font-mono text-[0.72rem]"></nav>
   </aside>
-  <button type="button" id="tocToggle" class="fixed left-3 top-3 z-[110] flex h-11 w-11 items-center justify-center rounded-lg border border-stone-200/40 bg-cream/90 text-inklight shadow-sm backdrop-blur dark:border-white/15 dark:bg-ink/90 dark:text-cyan-300 md:hidden" aria-controls="toc" aria-expanded="false" aria-label="Open index">≡</button>
+  <button type="button" id="tocToggle" class="fixed left-3 top-3 z-[110] flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/40 bg-cream/95 px-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-inklight shadow-sm backdrop-blur dark:border-white/15 dark:bg-ink/95 dark:text-cyan-300 md:hidden" aria-controls="toc" aria-expanded="false" aria-label="Open index">
+    <span>≡</span><span>Index</span>
+  </button>
 
   <main id="book" class="book-stage relative z-20 ml-0 flex h-full min-h-0 flex-col md:ml-[15rem]">
-    <div class="flex min-h-0 flex-1 flex-col px-3 pb-4 pt-14 md:px-10 md:pb-8 md:pt-20">
-      <div id="stack" class="preserve-3d relative min-h-0 flex-1" role="region" aria-live="polite" aria-label="Journal pages"></div>
-      <div class="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-stone-200/40 pt-4 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-stone-500 dark:border-white/10 dark:text-vellum/40">
-        <button type="button" id="prev" class="magnetic glow-ring rounded-lg border border-stone-200/50 px-4 py-2.5 text-inklight/80 transition dark:border-white/10 dark:text-vellum/80">← Prev</button>
-        <span id="pgLabel" class="hidden text-cyan-600 dark:text-cyan-400/90 sm:inline">Cover</span>
-        <button type="button" id="next" class="magnetic glow-ring rounded-lg border border-stone-200/50 px-4 py-2.5 text-inklight/80 transition dark:border-white/10 dark:text-vellum/80">Next →</button>
+    <div class="flex min-h-0 flex-1 flex-col px-0 pb-3 pt-16 md:px-10 md:pb-8 md:pt-20">
+      <div id="stack" class="preserve-3d relative hidden min-h-0 flex-1 md:block" role="region" aria-live="polite" aria-label="Journal pages"></div>
+      <div id="allChapters" class="block space-y-12 px-5 py-6 md:hidden" aria-label="All chapters"></div>
+      <div id="folioBar" class="folio-bar mt-2 hidden shrink-0 items-center justify-between gap-2 border-t border-stone-200/40 px-4 pt-3 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-stone-500 dark:border-white/10 dark:text-vellum/55 md:mt-4 md:flex md:px-0 md:pt-4">
+        <button type="button" id="prev" class="magnetic glow-ring flex min-h-[44px] items-center justify-center rounded-lg border border-stone-200/50 px-4 py-2 text-inklight/85 transition dark:border-white/10 dark:text-vellum/85">← Prev</button>
+        <span id="pgLabel" class="text-center text-cyan-700 dark:text-cyan-400/90">I / IX · Cover</span>
+        <button type="button" id="next" class="magnetic glow-ring flex min-h-[44px] items-center justify-center rounded-lg border border-stone-200/50 px-4 py-2 text-inklight/85 transition dark:border-white/10 dark:text-vellum/85">Next →</button>
       </div>
     </div>
   </main>
 
   <!-- ASK bot -->
-  <div id="codexPanel" class="fixed right-3 top-16 bottom-4 z-[140] hidden w-[min(92vw,24rem)] flex-col overflow-y-auto rounded-2xl border border-stone-200/50 bg-cream/98 p-4 shadow-editorial sm:bottom-auto sm:max-h-[calc(100vh-5rem)] sm:p-5 dark:border-white/15 dark:bg-ink/98 md:right-6 md:top-20 md:max-h-[calc(100vh-6rem)]" role="dialog" aria-labelledby="codexTitle" aria-modal="true">
-    <div class="flex items-center justify-between gap-3 border-b border-stone-200/50 pb-3 dark:border-white/10">
-      <h2 id="codexTitle" class="font-display text-xl italic text-inklight dark:text-vellum">ASK</h2>
-      <button type="button" id="codexClose" class="rounded-full p-2 text-stone-500 hover:bg-stone-100 dark:text-vellum/50 dark:hover:bg-white/5" aria-label="Close chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <div id="codexPanel" class="fixed right-3 top-16 bottom-4 z-[140] hidden w-[min(92vw,25rem)] flex-col overflow-hidden rounded-2xl border border-stone-200/60 bg-cream/95 shadow-editorial backdrop-blur-xl sm:bottom-auto sm:max-h-[34rem] dark:border-white/15 dark:bg-ink/95 md:right-6 md:top-20" role="dialog" aria-labelledby="codexTitle" aria-modal="true">
+    <div class="flex items-center justify-between gap-3 border-b border-stone-200/50 px-4 py-3.5 dark:border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="h-2 w-2 rounded-full bg-cyan-600 dark:bg-cyan-400"></span>
+        <h2 id="codexTitle" class="font-display text-xl italic text-inklight dark:text-vellum">ASK</h2>
+        <span class="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-stone-500 dark:text-vellum/45">Résumé Q&amp;A</span>
+      </div>
+      <button type="button" id="codexClose" class="flex h-9 w-9 items-center justify-center rounded-full text-stone-500 hover:bg-stone-200/60 dark:text-vellum/60 dark:hover:bg-white/10" aria-label="Close chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
-    <p class="mt-3 font-mono text-[0.6rem] leading-relaxed text-stone-500 dark:text-vellum/45">Ask about Devyani — answers are retrieved via pattern matching.</p>
-    <div class="mt-4 flex gap-2">
-      <input id="codexQ" type="text" class="flex-1 rounded-xl border border-stone-200/80 bg-white px-3 py-2.5 font-mono text-sm text-inklight placeholder:text-stone-400 dark:border-white/15 dark:bg-void/80 dark:text-vellum dark:placeholder:text-vellum/35" placeholder="e.g. RAG experience?" autocomplete="off" />
-      <button type="button" id="codexAsk" class="rounded-xl bg-stone-900 px-4 py-2 font-mono text-xs uppercase tracking-wider text-cream dark:bg-cyan-500/25 dark:text-cyan-200">Ask</button>
+    <div class="flex flex-wrap gap-1.5 border-b border-stone-200/40 px-4 py-2.5 dark:border-white/10">
+      <button type="button" data-codex-chip="What is her current role?" class="codex-chip rounded-full border border-stone-300/70 bg-white/70 px-2.5 py-1 font-mono text-[0.58rem] text-stone-700 transition hover:border-cyan-600/50 dark:border-white/15 dark:bg-white/5 dark:text-vellum/80 dark:hover:border-cyan-400/50">Role &amp; Impact</button>
+      <button type="button" data-codex-chip="Tell me about FHIR and EMR work" class="codex-chip rounded-full border border-stone-300/70 bg-white/70 px-2.5 py-1 font-mono text-[0.58rem] text-stone-700 transition hover:border-cyan-600/50 dark:border-white/15 dark:bg-white/5 dark:text-vellum/80 dark:hover:border-cyan-400/50">FHIR &amp; EMR</button>
+      <button type="button" data-codex-chip="LiveKit and WebRTC voice experience?" class="codex-chip rounded-full border border-stone-300/70 bg-white/70 px-2.5 py-1 font-mono text-[0.58rem] text-stone-700 transition hover:border-cyan-600/50 dark:border-white/15 dark:bg-white/5 dark:text-vellum/80 dark:hover:border-cyan-400/50">Voice / LiveKit</button>
+      <button type="button" data-codex-chip="What is her tech stack?" class="codex-chip rounded-full border border-stone-300/70 bg-white/70 px-2.5 py-1 font-mono text-[0.58rem] text-stone-700 transition hover:border-cyan-600/50 dark:border-white/15 dark:bg-white/5 dark:text-vellum/80 dark:hover:border-cyan-400/50">Skills</button>
+      <button type="button" data-codex-chip="Education and certifications?" class="codex-chip rounded-full border border-stone-300/70 bg-white/70 px-2.5 py-1 font-mono text-[0.58rem] text-stone-700 transition hover:border-cyan-600/50 dark:border-white/15 dark:bg-white/5 dark:text-vellum/80 dark:hover:border-cyan-400/50">Education</button>
     </div>
-    <p id="codexA" class="mt-4 border-l-2 border-cyan-500/40 pl-4 text-sm leading-relaxed text-inklight/90 dark:text-vellum/85"></p>
+    <div id="codexThread" class="flex-1 space-y-3 overflow-y-auto px-4 py-3 text-sm">
+      <p class="rounded-xl border border-stone-200/70 bg-white/70 px-3.5 py-2.5 text-xs leading-relaxed text-stone-600 dark:border-white/10 dark:bg-white/5 dark:text-vellum/75">Tap a topic above or ask about Devyani’s healthcare AI, voice pipelines, FHIR, SSO, or stack.</p>
+    </div>
+    <div class="flex gap-2 border-t border-stone-200/50 p-3 dark:border-white/10">
+      <input id="codexQ" type="text" class="min-h-[42px] flex-1 rounded-xl border border-stone-200/80 bg-white px-3 py-2 font-mono text-xs text-inklight placeholder:text-stone-400 focus:border-cyan-500/50 focus:outline-none dark:border-white/15 dark:bg-void/80 dark:text-vellum dark:placeholder:text-vellum/35" placeholder="Ask about FHIR, LiveKit, SSO..." autocomplete="off" />
+      <button type="button" id="codexAsk" class="min-h-[42px] rounded-xl bg-stone-900 px-4 py-2 font-mono text-xs uppercase tracking-wider text-cream dark:bg-cyan-500/25 dark:text-cyan-200">Ask</button>
+    </div>
   </div>
   <div id="skillTooltip" class="fixed rounded-xl border border-stone-200/80 bg-cream/98 px-4 py-3 text-sm shadow-editorial dark:border-white/15 dark:bg-ink/95 dark:text-vellum" role="tooltip" hidden></div>
 
